@@ -1,0 +1,37 @@
+{
+    "id": "overworld",
+    "type": "overworld",
+    "startRoom": "field_01",
+    "rooms": {
+        "field_01": {
+            "map": "forest_01",
+            "doors": {
+                "right": "field_02",
+                "down": "village_entrance"
+            }
+        },
+        "field_02": {
+            "map": "forest_02",
+            "doors": {
+                "left": "field_01",
+                "up": "forest_temple_entrance"
+            }
+        },
+        "village_entrance": {
+            "map": "village_01",
+            "doors": {
+                "up": "field_01"
+            }
+        },
+        "forest_temple_entrance": {
+            "map": "temple_entrance",
+            "doors": {
+                "down": "field_02",
+                "up": {
+                    "to": "room_01",
+                    "world": "forest_temple"
+                }
+            }
+        }
+    }
+}

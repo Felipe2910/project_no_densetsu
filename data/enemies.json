@@ -1,0 +1,22 @@
+{
+    "slime": {
+        "hp": 2,
+        "speed": 30,
+        "damage": 1
+    },
+    "bat": {
+        "hp": 1,
+        "speed": 60,
+        "damage": 1
+    },
+    "skeleton": {
+        "hp": 5,
+        "speed": 40,
+        "damage": 2
+    },
+    "goblin": {
+        "hp": 4,
+        "speed": 50,
+        "damage": 2
+    }
+}

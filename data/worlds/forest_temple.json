@@ -1,0 +1,44 @@
+{
+    "id": "forest_temple",
+    "type": "dungeon",
+    "startRoom": "room_01",
+    "rules": {
+        "lockDoorsUntilClear": true,
+        "showDungeonName": true
+    },
+    "rooms": {
+        "room_01": {
+            "map": "dungeon_01",
+            "enemies": [
+                "slime",
+                "slime"
+            ],
+            "doors": {
+                "right": "room_02"
+            }
+        },
+        "room_02": {
+            "map": "dungeon_02",
+            "enemies": [
+                "bat",
+                "bat"
+            ],
+            "doors": {
+                "left": "room_01",
+                "up": {
+                    "to": "boss_room",
+                    "requires": "boss_key"
+                }
+            }
+        },
+        "boss_room": {
+            "map": "boss_room_01",
+            "enemies": [
+                "forest_boss"
+            ],
+            "doors": {
+                "down": "room_02"
+            }
+        }
+    }
+}
