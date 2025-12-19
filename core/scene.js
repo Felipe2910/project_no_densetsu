@@ -1,3 +1,4 @@
+// src/core/scene.js
 import { WorldLoader } from "../world/worldLoader.js";
 
 export class Scene {
@@ -8,38 +9,39 @@ export class Scene {
 
 	async init() {
 		this.currentRoom = await WorldLoader.load("overworld");
-        console.log("Scene initialized with room:", this.currentRoom);
 	}
 
-	update(dt, input) {
-		console.log("Scene update: ", dt);
+	async update(dt, input) {
 		if (!this.currentRoom || this.transitioning) return;
+
 		this.currentRoom.update(dt, input);
+
+		const player = this.currentRoom.entities.getPlayer();
+		if (!player) return;
+
+		const transport = this.currentRoom.checkTransport(player);
+		if (transport) {
+			await this.changeRoom(transport);
+		}
 	}
 
 	render(ctx) {
-		if (!this.currentRoom) return;
-		this.currentRoom.render(ctx);
+		if (this.currentRoom) this.currentRoom.render(ctx);
 	}
 
-	checkRoomExit() {
+	async changeRoom(transport) {
+		this.transitioning = true;
+
+		const { world, room, spawn } = transport.target;
+
+		this.currentRoom = await WorldLoader.load(world, room);
+
 		const player = this.currentRoom.entities.getPlayer();
-		if (!player) return null;
+		if (player && spawn) {
+			player.x = spawn.x;
+			player.y = spawn.y;
+		}
 
-		if (player.x < 0) return "left";
-		if (
-			player.x + player.width >
-			this.currentRoom.tileMap.width * this.currentRoom.tileMap.tileSize
-		)
-			return "right";
-
-		if (player.y < 0) return "up";
-		if (
-			player.y + player.height >
-			this.currentRoom.tileMap.height * this.currentRoom.tileMap.tileSize
-		)
-			return "down";
-
-		return null;
+		this.transitioning = false;
 	}
 }

@@ -1,37 +1,89 @@
 {
-    "id": "overworld",
-    "type": "overworld",
-    "startRoom": "field_01",
+    "startRoom": "field_1",
     "rooms": {
-        "field_01": {
-            "map": "forest_01",
-            "doors": {
-                "right": "field_02",
-                "down": "village_entrance"
-            }
+        "field_1": {
+            "map": "field_1",
+            "enemies": [
+                "slime",
+                "slime"
+            ]
         },
-        "field_02": {
-            "map": "forest_02",
-            "doors": {
-                "left": "field_01",
-                "up": "forest_temple_entrance"
-            }
+        "field_2": {
+            "map": "field_2",
+            "enemies": [
+                "slime",
+                "bat"
+            ]
         },
-        "village_entrance": {
-            "map": "village_01",
-            "doors": {
-                "up": "field_01"
-            }
+        "field_3": {
+            "map": "field_3",
+            "enemies": [
+                "bat",
+                "bat",
+                "slime"
+            ]
         },
-        "forest_temple_entrance": {
-            "map": "temple_entrance",
-            "doors": {
-                "down": "field_02",
-                "up": {
-                    "to": "room_01",
-                    "world": "forest_temple"
-                }
-            }
+        "forest_1": {
+            "map": "forest_1",
+            "enemies": [
+                "bat",
+                "spider"
+            ]
+        },
+        "forest_2": {
+            "map": "forest_2",
+            "enemies": [
+                "spider",
+                "spider"
+            ]
+        },
+        "forest_3": {
+            "map": "forest_3",
+            "enemies": [
+                "bat",
+                "spider",
+                "bat"
+            ]
+        },
+        "mountain_1": {
+            "map": "mountain_1",
+            "enemies": [
+                "golem"
+            ]
+        },
+        "mountain_2": {
+            "map": "mountain_2",
+            "enemies": [
+                "golem",
+                "bat"
+            ]
+        },
+        "mountain_3": {
+            "map": "mountain_3",
+            "enemies": [
+                "golem",
+                "golem"
+            ]
+        },
+        "temple_entrance_1": {
+            "map": "temple_entrance_1",
+            "enemies": [
+                "skeleton"
+            ]
+        },
+        "temple_entrance_2": {
+            "map": "temple_entrance_2",
+            "enemies": [
+                "skeleton",
+                "bat"
+            ]
+        },
+        "temple_entrance_3": {
+            "map": "temple_entrance_3",
+            "enemies": [
+                "skeleton",
+                "skeleton"
+            ]
         }
     }
 }

@@ -1,3 +1,4 @@
+// src/world/room.js
 import { EntityManager } from "../core/entityManager.js";
 import { TileMap } from "./tilemap.js";
 
@@ -6,20 +7,10 @@ export class Room {
 		this.tileMap = new TileMap(mapData);
 		this.entities = new EntityManager();
 
-		this.doors = {};
+		this.transports = mapData.transports || [];
+
 		this.id = null;
-	}
-
-	setDoors(doors) {
-		this.doors = doors || {};
-	}
-
-	hasDoor(direction) {
-		return !!this.doors[direction];
-	}
-
-	getDoor(direction) {
-		return this.doors[direction];
+		this.worldId = null;
 	}
 
 	addEntity(entity) {
@@ -27,7 +18,7 @@ export class Room {
 	}
 
 	update(dt, input) {
-		// Guarda posision previa a colision
+		// Guardar posición previa
 		for (const e of this.entities.getAll()) {
 			e.prevX = e.x;
 			e.prevY = e.y;
@@ -35,7 +26,7 @@ export class Room {
 
 		this.entities.update(dt, input);
 
-		// Colisiones entity-tiles
+		// Colisiones con tiles
 		for (const e of this.entities.getAll()) {
 			if (e.solid !== false) {
 				this.tileMap.resolveCollision(e);
@@ -53,14 +44,33 @@ export class Room {
 
 		for (let y = 0; y < this.tileMap.height; y++) {
 			for (let x = 0; x < this.tileMap.width; x++) {
-				const index = y * this.tileMap.width + x;
-				const tile = this.tileMap.tiles[index];
-
-				if (tile === 1) {
+				const i = y * this.tileMap.width + x;
+				if (this.tileMap.tiles[i] === 1) {
 					ctx.fillStyle = "#2c2c2c";
 					ctx.fillRect(x * ts, y * ts, ts, ts);
 				}
 			}
 		}
+	}
+
+	// 🔑 Detecta si el jugador pisa un transporte
+	checkTransport(player) {
+		for (const t of this.transports) {
+			if (
+				player.x < t.x + t.width &&
+				player.x + player.width > t.x &&
+				player.y < t.y + t.height &&
+				player.y + player.height > t.y
+			) {
+				return {
+					target: {
+						world: t.targetWorld,
+						room: t.targetRoom,
+						spawn: null, // El spawn se toma del mapa
+					},
+				};
+			}
+		}
+		return null;
 	}
 }

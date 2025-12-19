@@ -1,3 +1,4 @@
+// src/world/worldLoader.js
 import { Room } from "./room.js";
 import { EnemyFactory } from "../systems/enemyFactory.js";
 import { Player } from "../entities/player.js";
@@ -17,31 +18,32 @@ export class WorldLoader {
 		return this._createRoom(worldId, roomKey, roomData);
 	}
 
-	static _createRoom(worldId, roomKey, roomData) {
+	static async _createRoom(worldId, roomKey, roomData) {
 		console.log("[WorldLoader] _createRoom()", roomKey);
 
-		// 👇 MAP JSON
-		return AssetLoader.loadJSON(`./world/maps/${roomData.map}.json`).then((mapData) => {
-			const room = new Room(mapData);
-			room.id = roomKey;
-			room.worldId = worldId;
-			room.setDoors(roomData.doors);
+		const mapData = await AssetLoader.loadJSON(`./world/maps/${roomData.map}.json`);
 
-			console.log("[WorldLoader] Room created:", worldId, roomKey);
+		const room = new Room(mapData);
+		room.id = roomKey;
+		room.worldId = worldId;
 
-			if (mapData.markers?.playerSpawn) {
-				const { x, y } = mapData.markers.playerSpawn;
-				room.addEntity(new Player(x, y));
-				console.log("[WorldLoader] Player spawned", x, y);
-			}
+		console.log("[WorldLoader] Room created:", worldId, roomKey);
 
-			roomData.enemies?.forEach((type, i) => {
-				const spawn = mapData.markers.enemySpawns?.[i];
-				if (!spawn) return;
-				room.addEntity(EnemyFactory.create(type, spawn.x, spawn.y));
-			});
+		// Player
+		if (mapData.markers?.playerSpawn) {
+			const { x, y } = mapData.markers.playerSpawn;
+			room.addEntity(new Player(x, y));
+			console.log("[WorldLoader] Player spawned", x, y);
+		}
 
-			return room;
+		// Enemies
+		roomData.enemies?.forEach((type, i) => {
+			const spawn = mapData.markers.enemySpawns?.[i];
+			if (!spawn) return;
+
+			room.addEntity(EnemyFactory.create(type, spawn.x, spawn.y));
 		});
+
+		return room;
 	}
 }

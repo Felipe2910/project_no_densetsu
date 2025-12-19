@@ -3,6 +3,7 @@ import { Game } from "./core/game.js";
 import { Input } from "./core/input.js";
 import { Renderer } from "./core/renderer.js";
 import { Scene } from "./core/scene.js";
+import { AssetLoader } from "./core/assetLoader.js"; // ⬅️ Importar AssetLoader
 
 let gameTitle = "Project No Densetsu";
 document.title = gameTitle;
@@ -18,6 +19,12 @@ const renderer = new Renderer(canvas);
 const input = new Input();
 const scene = new Scene();
 
+// ⬅️ CARGAR DATOS PRIMERO
+console.log("🔄 Cargando datos del juego...");
+await AssetLoader.loadAllData();
+console.log("✅ Datos cargados");
+
+// ⬅️ LUEGO inicializar la escena
 await scene.init();
 
 let game;
@@ -40,4 +47,3 @@ function render() {
 // 🚀 START
 game = new Game(update, render);
 game.start();
-
