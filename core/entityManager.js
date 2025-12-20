@@ -7,14 +7,17 @@ export class EntityManager {
 		this.entities.push(entity);
 	}
 
-	update(dt, input) {
+	update(dt, input, room) {
 		for (const e of this.entities) {
 			if (e.dead) continue;
 
-			if (e.update.length === 2) {
-				e.update(dt, input);
+			// Detectar cuántos parámetros acepta el método update
+			if (e.update.length === 3) {
+				e.update(dt, input, room); // Player, Enemy con room
+			} else if (e.update.length === 2) {
+				e.update(dt, input); // Entidades simples
 			} else {
-				e.update(dt);
+				e.update(dt); // Items, efectos
 			}
 		}
 
@@ -33,5 +36,9 @@ export class EntityManager {
 
 	getPlayer() {
 		return this.entities.find((e) => e.type === "player");
+	}
+
+	getEnemies() {
+		return this.entities.filter((e) => e.type === "enemy");
 	}
 }

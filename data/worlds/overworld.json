@@ -1,89 +1,22 @@
 {
-    "startRoom": "field_1",
-    "rooms": {
-        "field_1": {
-            "map": "field_1",
-            "enemies": [
-                "slime",
-                "slime"
-            ]
-        },
-        "field_2": {
-            "map": "field_2",
-            "enemies": [
-                "slime",
-                "bat"
-            ]
-        },
-        "field_3": {
-            "map": "field_3",
-            "enemies": [
-                "bat",
-                "bat",
-                "slime"
-            ]
-        },
-        "forest_1": {
-            "map": "forest_1",
-            "enemies": [
-                "bat",
-                "spider"
-            ]
-        },
-        "forest_2": {
-            "map": "forest_2",
-            "enemies": [
-                "spider",
-                "spider"
-            ]
-        },
-        "forest_3": {
-            "map": "forest_3",
-            "enemies": [
-                "bat",
-                "spider",
-                "bat"
-            ]
-        },
-        "mountain_1": {
-            "map": "mountain_1",
-            "enemies": [
-                "golem"
-            ]
-        },
-        "mountain_2": {
-            "map": "mountain_2",
-            "enemies": [
-                "golem",
-                "bat"
-            ]
-        },
-        "mountain_3": {
-            "map": "mountain_3",
-            "enemies": [
-                "golem",
-                "golem"
-            ]
-        },
-        "temple_entrance_1": {
-            "map": "temple_entrance_1",
-            "enemies": [
-                "skeleton"
-            ]
-        },
-        "temple_entrance_2": {
-            "map": "temple_entrance_2",
-            "enemies": [
-                "skeleton",
-                "bat"
-            ]
-        },
-        "temple_entrance_3": {
-            "map": "temple_entrance_3",
-            "enemies": [
-                "skeleton",
-                "skeleton"
-            ]
-        }
+  "id": "overworld",
+  "name": "Overworld",
+  "startRoom": "field_1",
+  "tileset": "overworld",
+  "music": "overworld_theme",
+  "rooms": {
+    "field_1": {
+      "map": "field_1",
+      "name": "Campo Principal",
+      "enemies": ["octorok", "octorok"],
+      "items": ["heart", "rupee_green"],
+      "npcs": []
+    },
+    "field_2": {
+      "map": "field_2",
+      "name": "Campo Norte",
+      "enemies": ["moblin"],
+      "items": ["rupee_blue"]
     }
+  }
 }

@@ -1,0 +1,25 @@
+{
+    "rupee_green": {
+        "name": "Rupia Verde",
+        "value": 1,
+        "sprite": "rupee_green",
+        "collectSound": "rupee"
+    },
+    "rupee_blue": {
+        "name": "Rupia Azul",
+        "value": 5,
+        "sprite": "rupee_blue"
+    },
+    "heart": {
+        "name": "Corazón",
+        "healing": 1,
+        "sprite": "heart"
+    },
+    "sword": {
+        "name": "Espada",
+        "type": "weapon",
+        "damage": 2,
+        "range": 40,
+        "sprite": "sword"
+    }
+}

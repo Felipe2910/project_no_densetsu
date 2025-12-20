@@ -106,6 +106,7 @@ export class Player extends Entity {
 			ctx.fillStyle = "#ffffff";
 			ctx.font = "8px monospace";
 			ctx.fillText(this.direction, this.x - 2, this.y - 4);
+			ctx.fillText(`x: ${this.x}, y: ${this.y}`, 8, 24);
 		}
 	}
 

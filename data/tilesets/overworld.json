@@ -1,0 +1,69 @@
+{
+  "id": "overworld",
+  "name": "Overworld Tileset",
+  "tileSize": 16,
+  "imageWidth": 256,
+  "imageHeight": 256,
+  "tiles": {
+    "0": {
+      "id": 0,
+      "name": "grass",
+      "walkable": true,
+      "color": "#5a9b3f"
+    },
+    "1": {
+      "id": 1,
+      "name": "wall",
+      "walkable": false,
+      "color": "#8b7355"
+    },
+    "2": {
+      "id": 2,
+      "name": "water",
+      "walkable": false,
+      "color": "#3b82f6"
+    },
+    "3": {
+      "id": 3,
+      "name": "sand",
+      "walkable": true,
+      "color": "#f4d03f"
+    },
+    "4": {
+      "id": 4,
+      "name": "tree",
+      "walkable": false,
+      "color": "#2d5016"
+    },
+    "5": {
+      "id": 5,
+      "name": "path",
+      "walkable": true,
+      "color": "#a67c52"
+    },
+    "6": {
+      "id": 6,
+      "name": "flower",
+      "walkable": true,
+      "color": "#fbbf24"
+    },
+    "7": {
+      "id": 7,
+      "name": "rock",
+      "walkable": false,
+      "color": "#6b7280"
+    },
+    "8": {
+      "id": 8,
+      "name": "bridge",
+      "walkable": true,
+      "color": "#92400e"
+    },
+    "9": {
+      "id": 9,
+      "name": "door",
+      "walkable": true,
+      "color": "#60a5fa"
+    }
+  }
+}

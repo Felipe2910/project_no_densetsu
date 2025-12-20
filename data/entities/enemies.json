@@ -1,0 +1,62 @@
+{
+    "octorok": {
+        "name": "Octorok",
+        "sprite": "octorok",
+        "health": 2,
+        "damage": 1,
+        "speed": 1.5,
+        "ai": "random_walk",
+        "drops": [
+            {
+                "item": "rupee_green",
+                "chance": 0.5
+            },
+            {
+                "item": "heart",
+                "chance": 0.2
+            }
+        ]
+    },
+    "moblin": {
+        "name": "Moblin",
+        "sprite": "moblin",
+        "health": 3,
+        "damage": 2,
+        "speed": 1.0,
+        "ai": "chase_player",
+        "drops": [
+            {
+                "item": "rupee_blue",
+                "chance": 0.3
+            }
+        ]
+    },
+    "boss_gohma": {
+        "name": "Gohma",
+        "sprite": "gohma",
+        "health": 20,
+        "damage": 4,
+        "speed": 0.8,
+        "ai": "boss_gohma",
+        "phases": [
+            {
+                "health": 20,
+                "pattern": "circle"
+            },
+            {
+                "health": 10,
+                "pattern": "aggressive"
+            }
+        ],
+        "drops": [
+            {
+                "item": "heart_container",
+                "chance": 1.0
+            },
+            {
+                "item": "triforce_piece",
+                "chance": 1.0
+            }
+        ]
+    }
+}
